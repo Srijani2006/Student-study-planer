@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="brandGrad" x1="12" y1="8" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8B5CF6"/>
+      <stop offset="0.55" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="68" y1="16" x2="104" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="30" fill="url(#brandGrad)"/>
+  <rect x="6" y="6" width="108" height="108" rx="25" stroke="white" stroke-opacity="0.18" stroke-width="2"/>
+  <path d="M31 40c0-4.418 3.582-8 8-8h15c5.523 0 10 4.477 10 10v44c-2.6-2.9-6.4-4.7-10.7-4.7H39c-4.418 0-8-3.582-8-8V40Z" fill="#FFFFFF" fill-opacity="0.96"/>
+  <path d="M89 40c0-4.418-3.582-8-8-8H66c-5.523 0-10 4.477-10 10v44c2.6-2.9 6.4-4.7 10.7-4.7H81c4.418 0 8-3.582 8-8V40Z" fill="#FFFFFF" fill-opacity="0.7"/>
+  <path d="M39 46h12M39 56h15M39 66h10" stroke="#6366F1" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="84" cy="30" r="10" fill="url(#accentGrad)"/>
+  <path d="M84 24.5l1.6 3.9 3.9 1.6-3.9 1.6-1.6 3.9-1.6-3.9-3.9-1.6 3.9-1.6 1.6-3.9Z" fill="#FFFFFF"/>
+</svg>

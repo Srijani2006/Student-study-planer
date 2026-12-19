@@ -1,0 +1,148 @@
+/* ==========================================================================
+   StudyPulse — Responsive Breakpoints (Tablet & Mobile)
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .focus-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+  .dashboard-grid,
+  .analytics-charts-grid,
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .notes-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .notes-sidebar-card {
+    max-height: 300px;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-close-btn {
+    display: inline-flex;
+  }
+
+  .main-wrapper {
+    margin-left: 0;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .topbar {
+    padding: 0 16px;
+  }
+
+  .content-area {
+    padding: 18px 16px 36px;
+  }
+
+  .mini-timer-banner {
+    margin: 12px 16px 0;
+  }
+
+  .hero-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hide-mobile {
+    display: none !important;
+  }
+
+  .stats-grid,
+  .dashboard-grid-3,
+  .form-grid,
+  .quick-actions-grid,
+  .duration-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .subjects-grid,
+  .exams-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .daily-session-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .assignment-card {
+    flex-wrap: wrap;
+  }
+
+  .assignment-actions {
+    width: 100%;
+    justify-content: flex-end;
+    border-top: 1px solid var(--border-color);
+    padding-top: 10px;
+    margin-top: 4px;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .search-box .input {
+    min-width: 0;
+  }
+
+  .toolbar-left,
+  .toolbar-right {
+    width: 100%;
+  }
+
+  .timer-ring-wrap {
+    width: 230px;
+    height: 230px;
+  }
+
+  .timer-display {
+    font-size: 2.75rem;
+  }
+
+  .week-range-label {
+    min-width: 0;
+    font-size: 0.84rem;
+  }
+
+  .toast-container {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    max-width: none;
+  }
+
+  .modal {
+    border-radius: var(--radius-lg);
+  }
+}

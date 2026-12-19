@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyPulse — Smart Student Study Planner</title>
+  <meta name="description" content="A modern, premium student productivity platform to manage subjects, study timetables, assignments, focus sessions, notes, exams, and analytics." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- Google Fonts: Inter & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Application Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <!-- Third-party Libraries (Chart.js & Lucide Icons) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <a href="#dashboard" class="brand-link" data-nav="dashboard">
+          <img src="assets/images/logo.svg" alt="StudyPulse logo" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-name">StudyPulse</span>
+            <span class="brand-tag">Smart Planner</span>
+          </div>
+        </a>
+        <button class="icon-btn sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close navigation menu">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <span class="nav-group-label">Overview</span>
+          <a href="#dashboard" class="nav-item active" data-nav="dashboard">
+            <i data-lucide="layout-dashboard"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="#subjects" class="nav-item" data-nav="subjects">
+            <i data-lucide="book-open"></i>
+            <span>My Subjects</span>
+            <span class="nav-badge" id="navSubjectsCount">0</span>
+          </a>
+          <a href="#timetable" class="nav-item" data-nav="timetable">
+            <i data-lucide="calendar-days"></i>
+            <span>Study Timetable</span>
+          </a>
+          <a href="#assignments" class="nav-item" data-nav="assignments">
+            <i data-lucide="check-square"></i>
+            <span>Assignments</span>
+            <span class="nav-badge nav-badge-warn" id="navPendingAssignments">0</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-label">Productivity</span>
+          <a href="#focus" class="nav-item" data-nav="focus">
+            <i data-lucide="timer"></i>
+            <span>Focus Room</span>
+            <span class="nav-dot hidden" id="navFocusDot" title="Focus timer active"></span>
+          </a>
+          <a href="#notes" class="nav-item" data-nav="notes">
+            <i data-lucide="notebook-pen"></i>
+            <span>My Notes</span>
+          </a>
+          <a href="#exams" class="nav-item" data-nav="exams">
+            <i data-lucide="graduation-cap"></i>
+            <span>Exam Planner</span>
+          </a>
+          <a href="#analytics" class="nav-item" data-nav="analytics">
+            <i data-lucide="bar-chart-3"></i>
+            <span>Study Analytics</span>
+          </a>
+        </div>
+
+        <div class="nav-group nav-group-bottom">
+          <span class="nav-group-label">System</span>
+          <a href="#settings" class="nav-item" data-nav="settings">
+            <i data-lucide="settings"></i>
+            <span>Settings</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Sidebar Daily Goal Card -->
+      <div class="sidebar-goal-card" id="sidebarGoalCard">
+        <div class="goal-card-top">
+          <span class="goal-card-title">Daily Goal</span>
+          <span class="goal-card-value" id="sidebarGoalText">0 / 4h</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill gradient-fill" id="sidebarGoalBar" style="width: 0%;"></div>
+        </div>
+        <div class="goal-card-meta">
+          <span id="sidebarStreakText">0 day streak</span>
+          <button class="text-link-btn" data-nav="focus">Start Focus</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="page-heading">
+            <h1 class="page-title" id="topbarTitle">Dashboard</h1>
+            <p class="page-subtitle" id="topbarSubtitle">Your academic command center</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="btn btn-secondary btn-sm hide-mobile" id="quickFocusBtn" data-nav="focus" title="Open Focus Room">
+            <i data-lucide="play"></i>
+            <span id="topbarFocusLabel">Focus</span>
+          </button>
+
+          <button class="icon-btn" id="themeToggleBtn" aria-label="Toggle light or dark theme" title="Toggle theme">
+            <i data-lucide="sun" class="theme-icon-light"></i>
+            <i data-lucide="moon" class="theme-icon-dark"></i>
+          </button>
+
+          <button class="icon-btn notification-btn" id="tipsToggleBtn" aria-label="View smart study recommendations" title="Smart recommendations">
+            <i data-lucide="sparkles"></i>
+            <span class="notif-count" id="topbarTipsCount">0</span>
+          </button>
+
+          <button class="profile-chip" id="topbarProfileBtn" data-nav="settings" aria-label="Open profile settings">
+            <span class="avatar" id="topbarAvatar">A</span>
+            <span class="profile-name hide-mobile" id="topbarStudentName">Alex</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Active Timer Mini Banner (shown when timer running on another view) -->
+      <div class="mini-timer-banner hidden" id="miniTimerBanner" role="status" aria-live="polite">
+        <div class="mini-timer-info">
+          <span class="pulse-dot"></span>
+          <span id="miniTimerMode">Focus Session</span>
+          <strong id="miniTimerCountdown">25:00</strong>
+          <span class="muted" id="miniTimerSubject"></span>
+        </div>
+        <div class="mini-timer-actions">
+          <button class="btn btn-ghost btn-xs" id="miniTimerPauseBtn">Pause</button>
+          <button class="btn btn-primary btn-xs" data-nav="focus">Open Room</button>
+        </div>
+      </div>
+
+      <!-- Views Container -->
+      <main class="content-area" id="mainContent" tabindex="-1">
+        <section class="view active" id="view-dashboard" data-view="dashboard" aria-label="Dashboard"></section>
+        <section class="view" id="view-subjects" data-view="subjects" aria-label="My Subjects"></section>
+        <section class="view" id="view-timetable" data-view="timetable" aria-label="Study Timetable"></section>
+        <section class="view" id="view-assignments" data-view="assignments" aria-label="Assignments"></section>
+        <section class="view" id="view-focus" data-view="focus" aria-label="Focus Room"></section>
+        <section class="view" id="view-notes" data-view="notes" aria-label="My Notes"></section>
+        <section class="view" id="view-exams" data-view="exams" aria-label="Exam Planner"></section>
+        <section class="view" id="view-analytics" data-view="analytics" aria-label="Study Analytics"></section>
+        <section class="view" id="view-settings" data-view="settings" aria-label="Settings"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Recommendations Slide-Over Drawer -->
+  <div class="drawer-backdrop hidden" id="tipsDrawerBackdrop"></div>
+  <aside class="drawer hidden" id="tipsDrawer" aria-label="Smart Study Recommendations">
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <i data-lucide="sparkles" class="accent-icon"></i>
+        <h2>Smart Recommendations</h2>
+      </div>
+      <button class="icon-btn" id="tipsCloseBtn" aria-label="Close recommendations drawer">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="drawer-body" id="tipsDrawerBody"></div>
+  </aside>
+
+  <!-- Generic Form Modal -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="modalDialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Modal</h2>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="Close dialog">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog Modal -->
+  <div class="modal-backdrop hidden" id="confirmBackdrop" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="confirmTitle">Confirm Action</h2>
+        <button class="icon-btn" id="confirmCloseBtn" aria-label="Close confirmation dialog">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-message" id="confirmMessage">Are you sure you want to continue?</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="confirmCancelBtn">Cancel</button>
+        <button class="btn btn-danger" id="confirmOkBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Hidden Import File Input -->
+  <input type="file" id="globalImportInput" accept="application/json,.json" class="hidden" />
+
+  <!-- Modular JavaScript (ordered namespace architecture works on both file:// and http://) -->
+  <script src="js/storage.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/recommendations.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/subjects.js" defer></script>
+  <script src="js/timetable.js" defer></script>
+  <script src="js/assignments.js" defer></script>
+  <script src="js/focus.js" defer></script>
+  <script src="js/notes.js" defer></script>
+  <script src="js/exams.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/settings.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
